@@ -1,308 +1,80 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alt Meridian · Value Analytics</title>
-<meta name="description" content="Alt Meridian builds the business case a finance team will accept, for B2B companies selling into complex operations.">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Alt Meridian · Independent value engineering</title><meta name="description" content="Value engineering for operationally complex deals: deal models built for finance review, seller briefs from real cases, models kept current as the deal moves."></head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ground:#ECE7D9; --ink:#23281F; --accent:#2F4A3A; --contour:#CFC6AE;
-  --bench:#8C8067; --second:#5E5848; --card:#F6F2E7; --rule:#D3CBB6;
-  --sans:'Archivo','Helvetica Neue',Arial,sans-serif; --mono:'DM Mono','Courier New',monospace;
+  color-scheme: light dark;
+  --bg: light-dark(#f6f6f3, #0c0c0d);
+  --ink: light-dark(#111112, #f1f1ee);
+  --muted: light-dark(#6b6b6b, #8f8f8c);
+  --line: light-dark(#dcdcd6, #26262a);
+  --accent: light-dark(#e2531c, #ff6a33);
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --sans: "Inter Tight", system-ui, -apple-system, sans-serif;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);font-weight:500;line-height:1.6}
-a{color:var(--ink)} a:hover{color:var(--accent)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-.mono{font-family:var(--mono);letter-spacing:.16em;text-transform:uppercase}
-.label{font-family:var(--mono);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--second)}
-h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0}
-
-/* nav */
-header{border-bottom:1px solid var(--rule)}
-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand svg{width:36px;height:36px}
-.brand span{font-family:var(--mono);font-weight:500;font-size:15px;letter-spacing:.22em}
-.links{display:flex;flex-wrap:wrap;align-items:center;gap:24px;font-family:var(--mono);font-size:13px;letter-spacing:.14em}
-.links a{text-decoration:none}
-.btn{display:inline-block;font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-decoration:none;padding:14px 20px;min-height:44px}
-.btn-primary{background:var(--accent);color:var(--ground)} .btn-primary:hover{color:#fff;background:#253C2F}
-.btn-secondary{border:1px solid var(--ink);color:var(--ink)}
-
-/* hero */
-.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--rule)}
-.hero .chart{position:absolute;right:0;bottom:56px;width:min(62%,780px);height:auto;pointer-events:none}
-.hero-inner{position:relative;min-height:560px;display:flex;flex-direction:column;justify-content:center;padding:96px 0 120px}
-.hero h1{font-size:clamp(2.8rem,7vw,5.2rem);max-width:9ch}
-.hero .pkgs{position:absolute;left:24px;bottom:28px;display:flex;flex-wrap:wrap;gap:32px}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.page{min-height:100svh;display:flex;flex-direction:column;max-width:1120px;margin:0 auto;padding:28px 32px}
+header{display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:16px;letter-spacing:-.01em}
+.brand svg{width:22px;height:22px}
+.top-link{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--muted)}
+.top-link:hover{color:var(--ink)}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:64px 0}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.06em;line-height:1.6;color:var(--muted);margin-bottom:28px}
+.label b{color:var(--accent);font-weight:500}
+h1{font-size:clamp(40px,7.2vw,92px);line-height:.98;letter-spacing:-.045em;font-weight:500;max-width:13ch}
+.sub{margin-top:28px;font-size:clamp(18px,2vw,22px);line-height:1.45;color:var(--muted);max-width:34ch}
+.sub span{color:var(--ink)}
+.ctas{margin-top:40px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;font-size:15px;padding:14px 22px;border-radius:999px}
+.btn:hover{background:var(--accent);color:#fff}
+.quiet{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.list{list-style:none;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr)}
+.list li{padding:20px 24px 4px 0;font-size:15px;line-height:1.4}
+.list li span{display:block;font-family:var(--mono);font-size:12px;color:var(--accent);margin-bottom:8px}
+footer{margin-top:28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--muted)}
 @media (max-width:720px){
-  .hero .chart{width:100%;opacity:.55;bottom:80px}
-  .hero-inner{min-height:460px}
+  .page{padding:20px 16px}
+  main{padding:48px 0}
+  .list{grid-template-columns:1fr}
+  .list li{padding:14px 0 0}
+  footer{flex-direction:column}
 }
-
-/* sections */
-section{padding:88px 0;border-bottom:1px solid var(--rule)}
-.section-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:40px}
-.section-head h2{font-size:clamp(2rem,4vw,2.75rem)}
-.lede{font-size:1.15rem;max-width:44rem;color:var(--second);margin:16px 0 0}
-
-/* packages */
-.packages{display:flex;flex-direction:column;gap:24px}
-.pkg{border:1px solid var(--ink);padding:6px;background:var(--card)}
-.pkg-inner{border:1px solid var(--rule);padding:36px;display:flex;flex-wrap:wrap;gap:28px 56px}
-.pkg-main{flex:1 1 280px;display:flex;flex-direction:column;gap:12px}
-.pkg-main h3{font-size:2rem}
-.pkg-main .promise{font-size:1.2rem}
-.pkg-detail{flex:1 1 360px;display:flex;flex-direction:column;gap:16px}
-.pkg-detail ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
-.assure{border-top:1px solid var(--rule);padding-top:14px;color:var(--second)}
-.fit{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;margin-top:40px;font-size:1.15rem}
-
-/* work */
-.work{display:flex;flex-wrap:wrap;gap:40px}
-.work article{flex:1 1 280px;border-top:2px solid var(--ink);padding-top:20px;display:flex;flex-direction:column;gap:10px}
-.work h3{font-size:1.4rem;line-height:1.2}
-.work p{margin:0;color:var(--second)}
-
-/* writing */
-.posts{display:flex;flex-direction:column}
-.post{display:flex;flex-direction:column;gap:8px;padding:28px 0;border-top:1px solid var(--rule);text-decoration:none}
-.post:last-child{border-bottom:1px solid var(--rule)}
-.post strong{font-size:1.6rem;line-height:1.25;font-weight:700;letter-spacing:-.01em}
-.post span.desc{color:var(--second);max-width:44rem}
-
-/* subscribe */
-.subscribe{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:32px}
-form{display:flex;flex-wrap:wrap;gap:12px;flex:1 1 360px}
-input[type=email]{flex:1 1 220px;min-height:48px;background:var(--card);border:1px solid var(--ink);color:var(--ink);padding:0 16px;font:inherit}
-button{min-height:48px;border:none;background:var(--accent);color:var(--ground);padding:0 22px;font-family:var(--mono);font-size:13px;letter-spacing:.14em;cursor:pointer}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-
-/* about */
-.about{display:flex;flex-wrap:wrap;gap:48px}
-.photo{flex:0 1 300px;aspect-ratio:4/5;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;background:var(--card)}
-.about-text{flex:1 1 440px;display:flex;flex-direction:column;gap:18px}
-.about-text p{margin:0;font-size:1.1rem}
-.about-text ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--second)}
-
-footer{padding:36px 0}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--second)}
-footer a{color:var(--second);text-decoration:none}
-footer .soc{display:flex;flex-wrap:wrap;gap:18px}
 </style>
-</head>
-<body>
 
-<header>
-  <div class="wrap">
-    <nav>
-      <a class="brand" href="#top" aria-label="Alt Meridian home">
-        <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="3" y="3" width="94" height="94" fill="none" stroke="#23281F" stroke-width="6"/><line x1="50" y1="0" x2="50" y2="100" stroke="#23281F" stroke-width="3"/><rect x="22" y="20" width="56" height="62" fill="#ECE7D9"/><text x="50" y="77.5" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="700" font-size="70" fill="#23281F">A</text></svg>
-        <span>ALT MERIDIAN</span>
-      </a>
-      <div class="links">
-        <a href="#packages">PACKAGES</a>
-        <a href="#writing">WRITING</a>
-        <a href="#about">ABOUT</a>
-        <a class="btn btn-primary" href="mailto:josh@altmeridian.com?subject=Alt%20Meridian%20call">BOOK A CALL</a>
-      </div>
-    </nav>
-  </div>
-</header>
+<div class="page">
+  <header>
+    <a class="brand" href="#" aria-label="Alt Meridian">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="16" cy="16" rx="5.5" ry="13" fill="none" stroke="var(--accent)" stroke-width="2"/></svg>
+      Alt Meridian
+    </a>
+    <a class="top-link" href="mailto:josh@altmeridian.com?subject=Alt%20Meridian">josh@altmeridian.com</a>
+  </header>
 
-<main id="top">
-
-<div class="hero">
-  <svg class="chart" viewBox="0 0 780 480" aria-hidden="true">
-    <g fill="none" stroke="#CFC6AE" stroke-width="1.2">
-      <path d="M0 377 C280 369 520 324 780 314"/>
-      <path d="M0 374 C280 358 520 270 780 250"/>
-      <path d="M0 371 C280 347 520 216 780 186"/>
-      <path d="M0 368 C280 336 520 162 780 122"/>
-      <path d="M0 365 C280 325 520 108 780 58"/>
-    </g>
-    <path d="M0 362 C280 314 520 54 780 -6" fill="none" stroke="#2F4A3A" stroke-width="1.8"/>
-    <path d="M0 380 L780 380" fill="none" stroke="#8C8067" stroke-width="1.2" stroke-dasharray="5 6"/>
-    <g stroke="#8C8067" stroke-width="1"><line x1="736" y1="20" x2="736" y2="377"/><line x1="729" y1="20" x2="743" y2="20"/><line x1="729" y1="377" x2="743" y2="377"/></g>
-    <text x="724" y="204" text-anchor="end" font-family="DM Mono, monospace" font-size="12" letter-spacing="1.5" fill="#5E5848">Δ VALUE</text>
-    <g stroke="#8C8067" stroke-width="1"><line x1="0" y1="410" x2="0" y2="418"/><line x1="156" y1="410" x2="156" y2="418"/><line x1="312" y1="410" x2="312" y2="418"/><line x1="468" y1="410" x2="468" y2="418"/><line x1="624" y1="410" x2="624" y2="418"/></g>
-  </svg>
-  <div class="wrap" style="position:relative">
-    <div class="hero-inner">
-      <h1>Prove what it’s worth.</h1>
+  <main>
+    <h1>Value engineering for operationally complex deals.</h1>
+    <p class="sub"><span>No value team?</span> We do the work. <span>Already have one?</span> We extend its reach.</p>
+    <div class="ctas">
+      <a class="btn" href="mailto:josh@altmeridian.com?subject=Start%20with%20one%20deal">Start with one deal</a>
+      <span class="quiet">Delivered to you or inside your own systems.</span>
     </div>
-    <div class="pkgs mono" style="font-size:13px">
-      <a href="#packages" style="text-decoration:none">VALUE MAP</a>
-      <a href="#packages" style="text-decoration:none">DEAL CASE</a>
-      <a href="#packages" style="text-decoration:none">VALUE KIT</a>
-    </div>
-  </div>
+  </main>
+
+  <ul class="list">
+    <li><span>1://</span>Deal models built to pass finance review</li>
+    <li><span>2://</span>Seller briefs drawn from real cases</li>
+    <li><span>3://</span>Models kept current as the deal moves</li>
+  </ul>
+
+  <footer>
+    <span>Alt Meridian · Independent value engineering · Run by Josh Willis</span>
+    <span>© 2026</span>
+  </footer>
 </div>
-
-<section id="packages">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <div class="label">Packages</div>
-        <h2 style="margin-top:12px">Three ways to prove the value.</h2>
-        <p class="lede">Alt Meridian works with B2B companies selling into complex operations, where value is real but hard to measure, and often tied to where things happen.</p>
-      </div>
-    </div>
-
-    <div class="packages">
-      <div class="pkg"><div class="pkg-inner">
-        <div class="pkg-main">
-          <div class="label">01 · From $5K · 1 week</div>
-          <h3>Value Map</h3>
-          <div class="promise">Know exactly why customers buy.</div>
-        </div>
-        <div class="pkg-detail">
-          <ul>
-            <li>Prep call and review of your deck and recent deals</li>
-            <li>Half-day working session with your sales leads</li>
-            <li>One-page value driver map</li>
-            <li>Quantified value hypotheses and a discovery question guide</li>
-          </ul>
-          <div class="assure">Revised until it changes how your team pitches.</div>
-        </div>
-      </div></div>
-
-      <div class="pkg"><div class="pkg-inner">
-        <div class="pkg-main">
-          <div class="label">02 · From $10K · 2 to 3 weeks</div>
-          <h3>Deal Case</h3>
-          <div class="promise">Get one important deal through finance.</div>
-        </div>
-        <div class="pkg-detail">
-          <ul>
-            <li>Week 1: kickoff with your rep and discovery with the customer’s champion</li>
-            <li>Week 2: ROI model in Excel and a 5 to 8 slide business case for their CFO</li>
-            <li>Week 3: review with the champion and revisions</li>
-          </ul>
-          <div class="assure">Revisions included until the champion is ready to take it upstairs.</div>
-        </div>
-      </div></div>
-
-      <div class="pkg"><div class="pkg-inner">
-        <div class="pkg-main">
-          <div class="label">03 · From $25K · 4 to 6 weeks</div>
-          <h3>Value Kit</h3>
-          <div class="promise">Every rep can build the case themselves.</div>
-        </div>
-        <div class="pkg-detail">
-          <ul>
-            <li>Reusable ROI calculator and business case template</li>
-            <li>Team training session</li>
-            <li>6 to 12 value-selling reminders to schedule over six months</li>
-          </ul>
-          <div class="assure">Includes a 30-day check-in to tune it on live deals.</div>
-        </div>
-      </div></div>
-    </div>
-
-    <div class="fit">
-      <span>Not sure which fits?</span>
-      <a class="btn btn-primary" href="mailto:josh@altmeridian.com?subject=Alt%20Meridian%20call">BOOK A 20-MINUTE CALL</a>
-    </div>
-  </div>
-</section>
-
-<section id="work">
-  <div class="wrap">
-    <div class="section-head"><h2>Selected work</h2></div>
-    <div class="work">
-      <article>
-        <div class="label">Data provider · Insurance technology</div>
-        <h3>Proving what data is worth to insurers</h3>
-        <p>Built the value analysis used to sell property data to carriers, showing underwriting and claims savings in terms their finance teams could check.</p>
-      </article>
-      <article>
-        <div class="label">Real estate investment group</div>
-        <h3>Picking where to invest</h3>
-        <p>Built a site selection tool that scores locations on demand, competition, and access, used to guide acquisitions.</p>
-      </article>
-      <article>
-        <div class="label">Public garden · Southeast U.S.</div>
-        <h3>Turning field data into decisions</h3>
-        <p>Built a mobile and web survey app to map plant collections and log poaching activity, giving staff one view of what is where and what is at risk.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="writing">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <div class="label">Benchmark</div>
-        <h2 style="margin-top:12px">What things are worth, measured.</h2>
-        <p class="lede">A weekly breakdown. Each piece names its benchmark, shows the math, and dates the data.</p>
-      </div>
-      <a class="btn btn-secondary" href="https://substack.com/">SUBSCRIBE</a>
-    </div>
-    <div class="posts">
-      <a class="post" href="#"><span class="label">No. 01 · Place</span><strong>Be worth the drive</strong><span class="desc">Drivers pass [N] gas stations to stop at a Buc-ee’s. What that is worth.</span></a>
-      <a class="post" href="#"><span class="label">No. 02 · Data</span><strong>What is a satellite image of your roof worth to an insurer?</strong><span class="desc">A sample business case for property data, from inspection costs to claims.</span></a>
-      <a class="post" href="#"><span class="label">No. 03 · Contracts</span><strong>[Sports contract breakdown]</strong><span class="desc">[One line on the contract and the verdict.]</span></a>
-      <a class="post" href="#"><span class="label">No. 04 · Place</span><strong>Why do data centers end up in towns of 2,000 people?</strong><span class="desc">Power, water, fiber, and land, and which one runs out first.</span></a>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap subscribe">
-    <div style="flex:1 1 380px">
-      <h2 style="font-size:2rem">New benchmarks by email</h2>
-      <p class="lede" style="margin-top:8px">One breakdown at a time.</p>
-    </div>
-    <form action="https://substack.com/" method="get" target="_blank">
-      <label class="sr" for="email">Email address</label>
-      <input id="email" type="email" placeholder="you@company.com" required>
-      <button type="submit">SUBSCRIBE</button>
-    </form>
-  </div>
-</section>
-
-<section id="about">
-  <div class="wrap about">
-    <div class="photo"><span class="label">[Photo]</span></div>
-    <div class="about-text">
-      <div class="label">About</div>
-      <h2 style="font-size:2.5rem">Josh Willis</h2>
-      <p>I’m a value engineer. I build ROI models and business cases for enterprise technology sales, and spend most of my time with sales teams, customer champions, and the finance people who have to say yes.</p>
-      <p>Before that I worked in geospatial analytics and insurance technology, including at Cape Analytics. I started in procurement at Halliburton with a geology degree, and later earned a master’s in GIS from Texas A&amp;M.</p>
-      <p>I started Alt Meridian to do this work for companies that don’t have a value team, and to write about how value works where people can see it.</p>
-      <ul>
-        <li>Value engineering for enterprise technology sales (current)</li>
-        <li>Presales and value work in geospatial analytics and insurtech, including Cape Analytics (acquired by Moody’s)</li>
-        <li>Procurement and operations at Halliburton</li>
-        <li>MGSc in GIS, Texas A&amp;M</li>
-      </ul>
-      <div><a class="btn btn-primary" href="mailto:josh@altmeridian.com">EMAIL JOSH</a></div>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  <div class="wrap">
-    <a href="mailto:josh@altmeridian.com">JOSH@ALTMERIDIAN.COM</a>
-    <div class="soc">
-      <a href="https://www.linkedin.com/">LINKEDIN</a>
-      <a href="https://substack.com/">SUBSTACK</a>
-      <a href="https://x.com/">X</a>
-      <a href="https://www.instagram.com/">INSTAGRAM</a>
-      <a href="https://www.tiktok.com/">TIKTOK</a>
-    </div>
-  </div>
-</footer>
-
-</body>
-</html>
+</body></html>
