@@ -1,80 +1,618 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Alt Meridian · Independent value engineering</title><meta name="description" content="Value engineering for operationally complex deals: deal models built for finance review, seller briefs from real cases, models kept current as the deal moves."></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Alt Meridian · Value engineering</title><meta name="description" content="Business cases built from the buyer's operating data. Every assumption sourced, every output auditable, ready for finance sign-off."></head><body>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  color-scheme: light dark;
-  --bg: light-dark(#f6f6f3, #0c0c0d);
-  --ink: light-dark(#111112, #f1f1ee);
-  --muted: light-dark(#6b6b6b, #8f8f8c);
-  --line: light-dark(#dcdcd6, #26262a);
-  --accent: light-dark(#e2531c, #ff6a33);
-  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
-  --sans: "Inter Tight", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+  --bg:#f7f7f5;
+  --paper:#ffffff;
+  --ink:#111214;
+  --muted:#5f5e58;
+  --faint:#8a8880;
+  --line:#dfdfda;
+  --accent:#e85d3f;
+  --serif:"Instrument Serif", Georgia, "Times New Roman", serif;
+  --sans:"Inter Tight", "Inter", system-ui, -apple-system, sans-serif;
+  --mono:"JetBrains Mono", "IBM Plex Mono", ui-monospace, Menlo, monospace;
 }
-:root[data-theme="light"]{color-scheme:light}
-:root[data-theme="dark"]{color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
-.page{min-height:100svh;display:flex;flex-direction:column;max-width:1120px;margin:0 auto;padding:28px 32px}
-header{display:flex;justify-content:space-between;align-items:center}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:16px;letter-spacing:-.01em}
-.brand svg{width:22px;height:22px}
-.top-link{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--muted)}
-.top-link:hover{color:var(--ink)}
-main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:64px 0}
-.label{font-family:var(--mono);font-size:12px;letter-spacing:.06em;line-height:1.6;color:var(--muted);margin-bottom:28px}
-.label b{color:var(--accent);font-weight:500}
-h1{font-size:clamp(40px,7.2vw,92px);line-height:.98;letter-spacing:-.045em;font-weight:500;max-width:13ch}
-.sub{margin-top:28px;font-size:clamp(18px,2vw,22px);line-height:1.45;color:var(--muted);max-width:34ch}
-.sub span{color:var(--ink)}
-.ctas{margin-top:40px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;font-size:15px;padding:14px 22px;border-radius:999px}
-.btn:hover{background:var(--accent);color:#fff}
-.quiet{font-family:var(--mono);font-size:13px;color:var(--muted)}
-.list{list-style:none;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr)}
-.list li{padding:20px 24px 4px 0;font-size:15px;line-height:1.4}
-.list li span{display:block;font-family:var(--mono);font-size:12px;color:var(--accent);margin-bottom:8px}
-footer{margin-top:28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--muted)}
-@media (max-width:720px){
-  .page{padding:20px 16px}
-  main{padding:48px 0}
-  .list{grid-template-columns:1fr}
-  .list li{padding:14px 0 0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+.mono,.k{font-family:var(--mono);letter-spacing:0}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+
+/* header */
+.top{border-bottom:1px solid var(--line)}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;height:68px}
+.left{display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:17px;letter-spacing:-.02em}
+.brand svg{width:20px;height:24px;overflow:visible}
+.pill{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--faint);border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap}
+nav{display:flex;gap:28px;font-size:14.5px;align-items:center}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+nav a.navbtn{color:var(--ink);border:1px solid var(--ink);border-radius:4px;padding:8px 14px}
+
+/* type */
+.k{display:block;font-size:12px;color:var(--faint);text-transform:uppercase;letter-spacing:.08em}
+.k b{color:var(--accent);font-weight:500}
+h1{font-family:var(--sans);font-weight:600;font-size:clamp(36px,4.2vw,54px);line-height:1.08;letter-spacing:-.03em}
+h2{font-family:var(--sans);font-weight:600;font-size:clamp(30px,3.2vw,42px);line-height:1.1;letter-spacing:-.03em;margin-top:14px;max-width:18ch}
+h3{font-size:22px;font-weight:600;letter-spacing:-.025em;line-height:1.2}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;font-size:15px;padding:14px 22px;border-radius:4px}
+.btn:hover{background:#000}
+section{padding:112px 0;border-top:1px solid var(--line)}
+.shead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:end}
+.shead p{font-size:17px;line-height:1.55;color:var(--muted);max-width:44ch}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center;padding:64px 0 72px}
+.hero h1{max-width:none}
+.hero .sub{margin-top:22px;font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:var(--muted);max-width:40ch}
+.hero .btn{margin-top:32px}
+/* hero loop schematic */
+.schem{border:1px solid var(--line);border-radius:4px;background-color:var(--paper);background-image:radial-gradient(circle,#d4d4ce 1px,transparent 1.2px);background-size:16px 16px;background-position:8px 8px}
+.schem-h,.schem-f{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--faint);background:var(--paper)}
+.schem-h{border-bottom:1px solid var(--line);color:var(--ink)}
+.schem-h span:last-child{color:var(--faint)}
+.schem-f{border-top:1px solid var(--line)}
+.lg{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);grid-template-rows:auto 52px auto;padding:24px}
+.nd{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:12px 13px 13px;min-width:0}
+.nd .id{display:block;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.05em;color:var(--ink)}
+.nd .id i{font-style:normal;color:var(--accent);margin-right:6px}
+.nd .ds{display:block;margin-top:6px;font-size:13px;line-height:1.35;color:var(--muted)}
+.nd .ro{display:block;margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;line-height:1.5;color:var(--ink);font-variant-numeric:tabular-nums}
+.ah{position:relative;align-self:center;height:1.5px;background:var(--ink);margin:0 7px}
+.ah::after{content:"";position:absolute;top:-4px;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.ah.r::after{right:-1px;border-left:7px solid var(--ink)}
+.ah.l::after{left:-1px;border-right:7px solid var(--ink)}
+.av{position:relative;justify-self:center;width:1.5px;margin:7px 0}
+.av.d{background:var(--ink)}
+.av.d::after{content:"";position:absolute;bottom:-1px;left:-4.25px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid var(--ink)}
+.av.u{border-left:1.5px dashed var(--accent);width:0}
+.av.u::after{content:"";position:absolute;top:-1px;left:-6px;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:7px solid var(--accent)}
+.retcell{display:flex;align-items:stretch;justify-content:center;gap:10px}
+.retcell b{align-self:center;font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.05em;color:var(--accent);white-space:nowrap;background:var(--paper);padding:2px 4px}
+
+.deal{background:var(--paper);border:1px solid var(--line);border-radius:4px}
+.deal-h{display:flex;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--ink)}
+.deal-h span:last-child{color:var(--faint)}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.metric span{font-size:14px;color:var(--muted)}
+.metric b{font-family:var(--mono);font-weight:500;font-size:20px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.metric b.s{font-size:14px}
+.sens{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12.5px;font-variant-numeric:tabular-nums}
+.sens th,.sens td{border-bottom:1px solid var(--line);border-left:1px solid var(--line);padding:10px 12px;text-align:right}
+.sens th:first-child,.sens td:first-child{border-left:0;text-align:left;color:var(--muted)}
+.sens th{font-weight:400;color:var(--faint);font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.sens .b{color:var(--ink);font-weight:500}
+.sens th.b{color:var(--accent)}
+.deal-f{padding:12px 18px;font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.02em}
+
+/* deliverables */
+.drow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;padding:56px 0;border-top:1px solid var(--line);align-items:start}
+.drows{margin-top:64px}
+.drow .k{margin-bottom:14px}
+.drow p{margin-top:12px;font-size:17px;line-height:1.55;color:var(--muted);max-width:36ch}
+.frame{background:var(--paper);border:1px solid var(--line);border-radius:4px}
+.fh{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--faint);text-transform:uppercase}
+.ledger{width:100%;border-collapse:collapse;font-size:13.5px}
+.ledger th{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--faint);text-align:left;padding:10px 16px;border-bottom:1px solid var(--line)}
+.ledger td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.ledger tr:last-child td{border-bottom:0}
+.ledger td.v{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ledger td.src{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.flag{color:var(--accent)}
+.tool-m{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.tool-m>div{padding:18px 16px}
+.tool-m>div+div{border-left:1px solid var(--line)}
+.sl{font-size:13px;color:var(--muted);display:flex;justify-content:space-between}
+.sl b{font-family:var(--mono);font-weight:500;color:var(--ink)}
+.trk{height:2px;background:var(--line);margin:12px 0 22px;position:relative}
+.trk i{position:absolute;left:0;top:0;height:2px;background:var(--ink)}
+.trk i::after{content:"";position:absolute;right:-6px;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink)}
+.kv{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.kv:last-child{border-bottom:0}
+.kv b{font-family:var(--mono);font-weight:500;font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
+.brief{padding:6px 16px 8px}
+.brief .subj{font-size:17px;font-weight:600;letter-spacing:-.02em;padding:12px 0}
+.brief ol{list-style:none}
+.brief li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.45}
+.brief li span:first-child{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--faint);padding-top:2px}
+
+/* loop */
+.loop{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:64px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.loop li{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 18px 26px;background:var(--paper)}
+.loop .n{display:block;font-family:var(--mono);font-size:12px;color:var(--faint)}
+.loop .n.c{color:var(--accent)}
+.loop b{display:block;margin-top:28px;font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.loop span:last-child{display:block;margin-top:8px;font-size:14px;line-height:1.5;color:var(--muted)}
+.ret{margin-top:18px;font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.02em}
+.ret b{color:var(--accent);font-weight:500}
+
+/* examples */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:64px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.card{display:flex;flex-direction:column;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper);padding:26px 26px 28px;text-decoration:none;min-height:300px}
+.card:hover{background:#fdfcfa}
+.card:hover .go{text-decoration:underline}
+.card p{margin-top:10px;color:var(--muted);font-size:15.5px;line-height:1.5;flex:1}
+.card .stat{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.card .stat b{font-family:var(--mono);font-weight:500;font-size:28px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.card .stat span{font-family:var(--mono);font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.04em}
+.card .go{margin-top:18px;font-size:14.5px;font-weight:500;color:var(--accent);text-underline-offset:4px}
+
+/* how we work */
+.how{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:64px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.how li{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 20px 26px;background:var(--paper)}
+.how b{display:block;margin-top:28px;font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.how span:last-child{display:block;margin-top:8px;color:var(--muted);font-size:14.5px;line-height:1.5}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end}
+.contact h2{max-width:none}
+.contact .act{justify-self:end;text-align:right}
+.contact .act span{display:block;font-family:var(--mono);font-size:12px;color:var(--faint);margin-bottom:12px}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;color:var(--faint);padding:24px 0;border-top:1px solid var(--line)}
+
+/* example view */
+#exview{padding:40px 0 96px}
+.back{font-size:14.5px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--ink)}
+.seg{display:inline-flex;margin-top:28px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--paper);flex-wrap:wrap}
+.seg button{font:inherit;font-family:var(--mono);font-size:12px;letter-spacing:.02em;padding:10px 16px;border:0;border-right:1px solid var(--line);background:none;color:var(--muted);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.exhead{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:48px;align-items:end;margin-top:40px;padding-bottom:40px}
+.exhead h1{max-width:none}
+.exhead p{font-size:17px;line-height:1.55;color:var(--muted)}
+.exhead .pill{display:inline-block;margin-top:14px;color:var(--accent);border-color:var(--accent)}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.case{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 22px 24px;background:var(--paper)}
+.case span{display:block;font-family:var(--mono);font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em}
+.case.base span{color:var(--accent)}
+.case b{display:block;font-family:var(--mono);font-weight:500;font-size:clamp(26px,2.8vw,36px);letter-spacing:-.03em;margin-top:18px;font-variant-numeric:tabular-nums}
+.case em{display:block;font-style:normal;margin-top:6px;color:var(--muted);font-size:14px}
+.tool{margin-top:40px;border:1px solid var(--line);border-radius:4px;background:var(--paper);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
+.tool>div{padding:28px}
+.tool>div+div{border-left:1px solid var(--line)}
+.tool h4{font-size:19px;font-weight:600;letter-spacing:-.02em}
+.tool .hint{margin-top:6px;color:var(--muted);font-size:14.5px}
+.ctrl{display:flex;flex-direction:column;gap:24px;margin-top:28px}
+.ctrl label{display:block;font-size:14px;color:var(--muted)}
+.ctrl .v{float:right;font-family:var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.ctrl input[type=range]{width:100%;margin-top:12px;accent-color:var(--ink)}
+.tg{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--muted);cursor:pointer;line-height:1.4}
+.tg input{accent-color:var(--ink);width:16px;height:16px;margin-top:1px;flex:none}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line)}
+.kpis div{padding:16px}
+.kpis div+div{border-left:1px solid var(--line)}
+.kpis span{display:block;font-size:13px;color:var(--muted)}
+.kpis b{display:block;font-family:var(--mono);font-weight:500;font-size:clamp(20px,2.2vw,26px);letter-spacing:-.03em;margin-top:8px;font-variant-numeric:tabular-nums}
+.sites{margin-top:20px;border:1px solid var(--line)}
+.sites .hd,.sites .row{display:grid;grid-template-columns:22px minmax(0,1.6fr) minmax(0,1fr) 84px 72px;gap:12px;align-items:center;padding:0 16px}
+.sites .hd{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--faint);padding-top:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.sites .row{padding-top:12px;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:14.5px}
+.sites .row:last-child{border-bottom:0}
+.sites .o{font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+.sites .nm small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-top:3px}
+.sites .bar{display:block;height:4px;background:var(--ink);min-width:2px}
+.sites .bar.neg{background:var(--line)}
+.sites .r{text-align:right;font-family:var(--mono);font-size:13.5px;font-variant-numeric:tabular-nums}
+.fine{margin-top:14px;font-family:var(--mono);font-size:11px;color:var(--faint);line-height:1.5}
+details{margin-top:32px;border-top:1px solid var(--line);padding-top:18px}
+summary{cursor:pointer;font-size:14.5px;color:var(--muted)}
+details ul{margin:14px 0 0 18px;font-size:14px;line-height:1.6;color:var(--muted)}
+details a{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--line)}
+details h5{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--faint);letter-spacing:.06em;text-transform:uppercase;margin-top:18px}
+
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr;gap:40px;padding:48px 0 64px}
+  .shead,.drow,.contact,.exhead{grid-template-columns:1fr;gap:20px}
+  .drow{gap:28px}
+  .contact .act{justify-self:start;text-align:left}
+  .loop{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards{grid-template-columns:1fr}
+  .card{min-height:0}
+  .how{grid-template-columns:1fr 1fr}
+  .tool{grid-template-columns:1fr}
+  .tool>div+div{border-left:0;border-top:1px solid var(--line)}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  nav{gap:14px;font-size:14px}
+  nav .hide-sm{display:none}
+  h1{font-size:34px}
+  .lg{padding:16px;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr)}
+  .nd{padding:10px}
+  .nd .ds{font-size:12px}
+  .nd .ro{font-size:10.5px}
+  .ah{margin:0 4px}
+  section{padding:80px 0}
+  .loop,.how{grid-template-columns:1fr}
+  .loop b,.how b{margin-top:14px}
+  .tool-m{grid-template-columns:1fr}
+  .tool-m>div+div{border-left:0;border-top:1px solid var(--line)}
+  .ledger th,.ledger td{padding-left:12px;padding-right:12px}
+  .brief li{grid-template-columns:1fr;gap:4px}
+  .cases{grid-template-columns:1fr}
+  .case{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+  .case b{margin-top:0}
+  .case span,.case em{width:100%}
+  .tool>div{padding:20px 16px}
+  .kpis{grid-template-columns:1fr}
+  .kpis div{display:flex;justify-content:space-between;align-items:baseline}
+  .kpis div+div{border-left:0;border-top:1px solid var(--line)}
+  .kpis b{margin-top:0;font-size:20px}
+  .sites .hd,.sites .row{grid-template-columns:16px minmax(0,1fr) 70px 58px;gap:10px;padding-left:12px;padding-right:12px}
+  .sites .hb{display:none}
+  .sens th,.sens td{padding:9px 8px}
   footer{flex-direction:column}
 }
 </style>
+<div class="top">
+  <div class="wrap">
+    <header>
+      <div class="left">
+        <a class="brand" href="#" aria-label="Alt Meridian home">
+          <svg viewBox="0 0 40 48" aria-hidden="true"><circle cx="20" cy="24" r="13" fill="none" stroke="currentColor" stroke-width="2.6"/><line x1="18" y1="1.5" x2="18" y2="46.5" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/></svg>
+          Alt Meridian
+        </a>
+      </div>
+      <nav><a class="hide-sm" href="#deliverables">What you get</a><a class="hide-sm" href="#loop">How it works</a><a class="hide-sm" href="#examples">Examples</a><a class="navbtn" href="#contact">Contact</a></nav>
+    </header>
+  </div>
+</div>
 
-<div class="page">
-  <header>
-    <a class="brand" href="#" aria-label="Alt Meridian">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="16" cy="16" rx="5.5" ry="13" fill="none" stroke="var(--accent)" stroke-width="2"/></svg>
-      Alt Meridian
-    </a>
-    <a class="top-link" href="mailto:josh@altmeridian.com?subject=Alt%20Meridian">josh@altmeridian.com</a>
-  </header>
-
-  <main>
-    <h1>Value engineering for operationally complex deals.</h1>
-    <p class="sub"><span>No value team?</span> We do the work. <span>Already have one?</span> We extend its reach.</p>
-    <div class="ctas">
-      <a class="btn" href="mailto:josh@altmeridian.com?subject=Start%20with%20one%20deal">Start with one deal</a>
-      <span class="quiet">Delivered to you or inside your own systems.</span>
+<main id="home">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="k">ALT MERIDIAN // VALUE ENGINEERING</span>
+        <h1 style="margin-top:18px">Complex solutions need a traceable ROI.</h1>
+        <p class="sub">Business cases built from the buyer's operating data. Every assumption sourced, every output auditable, ready for finance sign-off.</p>
+        <a class="btn" href="#examples">Inspect sample models</a>
+      </div>
+      <div class="schem" role="img" aria-label="The value loop: intake, enrich, model, deliver, then measure and learn back into intake">
+        <div class="schem-h"><span>VALUE LOOP</span><span>PER DEAL</span></div>
+        <div class="lg">
+          <div class="nd"><span class="id"><i>01</i>INTAKE</span><span class="ds">The buyer's operation today</span><span class="ro">Sites · costs · pains</span></div>
+          <div class="ah r"></div>
+          <div class="nd"><span class="id"><i>02</i>ENRICH</span><span class="ds">Public cost data, site by site</span><span class="ro">Every input sourced</span></div>
+          <div class="retcell"><div class="av u"></div><b>MEASURE · LEARN</b></div>
+          <div></div>
+          <div class="retcell"><div class="av d"></div></div>
+          <div class="nd"><span class="id"><i>04</i>DELIVER</span><span class="ds">To finance and to your sellers</span><span class="ro">Finance model + seller tool</span></div>
+          <div class="ah l"></div>
+          <div class="nd"><span class="id"><i>03</i>MODEL</span><span class="ds">Three cases, gaps flagged</span><span class="ro">Conservative · Base · Upside</span></div>
+        </div>
+        <div class="schem-f"><span>SAME STEPS EVERY TIME</span><span>RESULTS FEED BACK</span></div>
+      </div>
     </div>
-  </main>
+  </div>
 
-  <ul class="list">
-    <li><span>1://</span>Deal models built to pass finance review</li>
-    <li><span>2://</span>Seller briefs drawn from real cases</li>
-    <li><span>3://</span>Models kept current as the deal moves</li>
-  </ul>
+  <section id="deliverables">
+    <div class="wrap">
+      <div class="shead">
+        <div><span class="k">What you get</span><h2>Three deliverables, one deal at a time.</h2></div>
+        <p>Each one is built from the same model, so the numbers match everywhere.</p>
+      </div>
+      <div class="drows">
+        <div class="drow">
+          <div>
+            <span class="k"><b>01</b> · For the buyer</span>
+            <h3>A model their finance team signs off on.</h3>
+            <p>Three cases, every number sourced, gaps flagged. Kept current as the deal moves.</p>
+          </div>
+          <div class="frame" aria-hidden="true">
+            <div class="fh"><span>Inputs and sources</span><span>Fleet sample</span></div>
+            <table class="ledger">
+              <thead><tr><th>Input</th><th>Value</th><th>Source</th></tr></thead>
+              <tbody>
+                <tr><td>Fuel cost per mile, Phoenix</td><td class="v">$0.54</td><td class="src">ATRI 2025</td></tr>
+                <tr><td>Miles per truck a year</td><td class="v">85,991</td><td class="src">ATRI 2025</td></tr>
+                <tr><td>Tractors at five terminals</td><td class="v">420</td><td class="src">Customer intake</td></tr>
+                <tr><td>Fuel use saved, base</td><td class="v">3%</td><td class="src flag">Gap: confirm in pilot</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="drow">
+          <div>
+            <span class="k"><b>02</b> · For your sellers</span>
+            <h3>A seller tool your reps run on the call.</h3>
+            <p>Payback by site, in the customer's numbers. Built in your systems or hosted.</p>
+          </div>
+          <div class="frame" aria-hidden="true">
+            <div class="fh"><span>Seller tool</span><span>Fleet</span></div>
+            <div class="tool-m">
+              <div>
+                <div class="sl"><span>Fuel use saved</span><b>3%</b></div>
+                <div class="trk"><i style="width:40%"></i></div>
+                <div class="sl"><span>Price per truck a month</span><b>$25</b></div>
+                <div class="trk"><i style="width:30%"></i></div>
+                <div class="kv"><span>Five-year NPV</span><b>$640k</b></div>
+                <div class="kv"><span>Payback</span><b>16 mo</b></div>
+              </div>
+              <div>
+                <div class="kv"><span>1 · Phoenix</span><b>15 mo</b></div>
+                <div class="kv"><span>2 · Reno</span><b>15 mo</b></div>
+                <div class="kv"><span>3 · Dallas</span><b>17 mo</b></div>
+                <div class="kv"><span>4 · Columbus</span><b>17 mo</b></div>
+                <div class="kv"><span>5 · Atlanta</span><b>18 mo</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="drow">
+          <div>
+            <span class="k"><b>03</b> · Every week</span>
+            <h3>A value brief for the deals in play.</h3>
+            <p>What to ask and which numbers matter on your current deals.</p>
+          </div>
+          <div class="frame" aria-hidden="true">
+            <div class="fh"><span>Weekly value brief</span><span>Monday</span></div>
+            <div class="brief">
+              <div class="subj">Fleet deals this week</div>
+              <ol>
+                <li><span>Ask</span><span>How many minutes does a truck idle on a normal day?</span></li>
+                <li><span>Number</span><span>Fuel cost per mile, by terminal.</span></li>
+                <li><span>Lead with</span><span>The terminals with the highest fuel cost. They pay back first.</span></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <section id="loop">
+    <div class="wrap">
+      <div class="shead">
+        <div><span class="k">How it works</span><h2>One loop, every deal.</h2></div>
+      </div>
+      <ol class="loop">
+        <li><span class="n c">00</span><b>Sell on value</b><span>Your sellers open with the customer's numbers, using our discovery guides.</span></li>
+        <li><span class="n">01</span><b>Intake</b><span>We capture the customer's pains, sites and what each one costs.</span></li>
+        <li><span class="n">02</span><b>Enrich</b><span>We add location, cost and adoption data so the number holds up site by site.</span></li>
+        <li><span class="n">03</span><b>Model</b><span>Conservative, base and upside cases. Every number sourced, gaps flagged.</span></li>
+        <li><span class="n">04</span><b>Deliver</b><span>The model goes to the buyer's finance team. The seller tool goes to your reps.</span></li>
+        <li><span class="n c">05</span><b>Enable, measure, learn, grow</b><span>Agree the baseline first, measure against the model, and feed results into the next deal.</span></li>
+      </ol>
+      <p class="ret"><b>05 → 00</b> · Results feed the next deal.</p>
+    </div>
+  </section>
+
+  <section id="examples">
+    <div class="wrap">
+      <div class="shead">
+        <div><span class="k">Examples</span><h2>Worked examples by industry.</h2></div>
+        <p>Fictional companies, public cost data, assumptions in the open.</p>
+      </div>
+      <div class="cards">
+        <a class="card" href="#/fleet">
+          <span class="k">Example 01</span>
+          <h3 style="margin-top:28px">Fleet</h3>
+          <p>Fuel and driver coaching across five terminals.</p>
+          <div class="stat"><span>Base case payback</span><b data-stat="fleet"></b></div>
+          <span class="go">Open the example →</span>
+        </a>
+        <a class="card" href="#/hospital">
+          <span class="k">Example 02</span>
+          <h3 style="margin-top:28px">Hospital operations</h3>
+          <p>Overtime and contract labor across five hospitals.</p>
+          <div class="stat"><span>Base case payback</span><b data-stat="hospital"></b></div>
+          <span class="go">Open the example →</span>
+        </a>
+        <a class="card" href="#/dc">
+          <span class="k">Example 03</span>
+          <h3 style="margin-top:28px">Data center energy</h3>
+          <p>Cooling energy across five sites.</p>
+          <div class="stat"><span>Base case payback</span><b data-stat="dc"></b></div>
+          <span class="go">Open the example →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="shead">
+        <div><span class="k">How we work with you</span><h2>Inside the tools your team already uses.</h2></div>
+      </div>
+      <ul class="how">
+        <li><span class="k">01</span><b>Your environment or ours</b><span>Built in your systems or hosted, and kept current either way.</span></li>
+        <li><span class="k">02</span><b>No new platform</b><span>Works with your CRM and sales content tools. Nothing to replace.</span></li>
+        <li><span class="k">03</span><b>Weekly value briefs</b><span>What to ask and which numbers matter on your current deals.</span></li>
+        <li><span class="k">04</span><b>Value-based selling training</b><span>Taught on your own deals.</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<div id="exview" hidden>
+  <div class="wrap">
+    <a class="back" href="#examples">← All examples</a>
+    <div>
+      <div class="seg" role="tablist" aria-label="Industry">
+        <button type="button" role="tab" data-ex="fleet">Fleet</button>
+        <button type="button" role="tab" data-ex="hospital">Hospital operations</button>
+        <button type="button" role="tab" data-ex="dc">Data center energy</button>
+      </div>
+    </div>
+    <div class="exhead">
+      <h1 id="ex-title"></h1>
+      <div><p id="ex-who"></p><span class="pill">ILLUSTRATIVE</span></div>
+    </div>
+
+    <div class="cases" id="ex-cases"></div>
+
+    <div class="tool" id="tool">
+      <div>
+        <h4>Seller tool</h4>
+        <p class="hint">Move the numbers the way a rep would on a call.</p>
+        <div class="ctrl">
+          <div><label for="t-rec"><span id="ex-gain-l"></span> <span class="v" id="t-rec-v"></span></label><input type="range" id="t-rec"></div>
+          <div><label for="t-sub"><span id="ex-price-l"></span> <span class="v" id="t-sub-v"></span></label><input type="range" id="t-sub"></div>
+          <label class="tg" id="t-staff-row"><input type="checkbox" id="t-staff"> <span id="t-staff-l"></span></label>
+          <label class="tg"><input type="checkbox" id="t-slow"> Slow rollout</label>
+        </div>
+      </div>
+      <div>
+        <div class="kpis">
+          <div><span>Five-year NPV</span><b id="k-npv"></b></div>
+          <div><span>Payback</span><b id="k-pay"></b></div>
+          <div><span>Net a year</span><b id="k-net"></b></div>
+        </div>
+        <div class="sites">
+          <div class="hd"><span></span><span>Site, in rollout order</span><span class="hb"></span><span class="r">Net a year</span><span class="r">Payback</span></div>
+          <div id="t-rows"></div>
+        </div>
+        <p class="fine">Five years, 10% discount rate, 70% of savings credited to the product.</p>
+      </div>
+    </div>
+
+    <details>
+      <summary>Sources and assumptions</summary>
+      <h5>Sources</h5>
+      <ul id="ex-src"></ul>
+      <h5>Assumptions, flagged</h5>
+      <ul id="ex-gaps"></ul>
+    </details>
+  </div>
+</div>
+
+<section id="contact">
+  <div class="wrap contact">
+    <div><span class="k">Contact</span><h2>Start with one deal.</h2></div>
+    <div class="act"><a class="btn" href="mailto:josh@altmeridian.com?subject=Alt%20Meridian">josh@altmeridian.com</a></div>
+  </div>
+</section>
+
+<div class="wrap">
   <footer>
-    <span>Alt Meridian · Independent value engineering · Run by Josh Willis</span>
+    <span>Alt Meridian · Value engineering · Run by Josh Willis</span>
     <span>© 2026</span>
   </footer>
 </div>
+<script>(function(){
+/* Worked examples. Fictional companies. Unit costs from public sources; gains are assumptions,
+   flagged as gaps to confirm in a pilot. One config per industry drives the cases and the seller tool. */
+var ATRI="https://www.fleetowner.com/operations/article/55392569/atri-report-breaks-down-class-8-truck-operating-costs-by-region-and-expense-category";
+var EIA="https://www.eia.gov/electricity/monthly/epm_table_grapher.php?+t=epmt_5_6_a";
+var KFF="https://www.kff.org/health-costs/state-indicator/expenses-per-inpatient-day/";
+var BLSRN="https://www.bls.gov/ooh/healthcare/registered-nurses.htm";
+var BLSHV="https://www.bls.gov/OOH/installation-maintenance-and-repair/heating-air-conditioning-and-refrigeration-mechanics-and-installers.htm";
+var UPT="https://mgrid.org/2025/10/01/uptime-institute-data-center-pue-stagnation-2025-liquid-cooling/";
+
+var MI=85991; /* ATRI: miles per truck per year, 2025 */
+function fleetSite(name,units,fuel){return {name:name,units:units,pools:{a:units*MI*fuel},note:"$"+fuel.toFixed(2)+"/mi fuel"}}
+/* Hospital: premium labor per bed = 1.2 RN FTE/bed x $100,220 (BLS hospital median) x share of hours at premium (fictional payroll input) x 50% premium */
+function hospSite(name,beds,day,share){return {name:name,units:beds,pools:{a:beds*1.2*100220*share*0.5,b:beds*365*0.75*day},note:Math.round(share*100)+"% premium hours · $"+day.toLocaleString("en-US")+"/day"}}
+/* Data center: cooling MWh per MW IT = (1.54-1) x 8,760 x 70% cooling share, x climate factor; $/MWh = EIA industrial cents x 10 */
+function dcSite(name,mw,cents,clim){return {name:name,units:mw,pools:{a:mw*0.54*8760*0.7*clim*cents*10,b:mw*20*12*29.33},note:cents.toFixed(2)+"¢/kWh · climate x"+clim.toFixed(2)}}
+
+var EX={
+fleet:{
+  label:"Fleet",
+  who:"A regional carrier with 420 tractors at five terminals, weighing driver coaching and fuel software.",
+  unit:"truck", units:"Tractors",
+  lines:[{key:"a",label:"Fuel use",type:"cash",recovery:0.03,recMin:0.02,recMax:0.045}],
+  oneTimePerUnit:200, project:30000, sub:{min:10,max:60,step:1,base:25},
+  sites:[fleetSite("Dallas",120,0.482),fleetSite("Atlanta",100,0.45),fleetSite("Phoenix",80,0.54),fleetSite("Columbus",70,0.482),fleetSite("Reno",50,0.54)],
+  sources:[["Fuel cost per mile by region and 85,991 miles per truck a year, ATRI 2025 operating cost data",ATRI]],
+  gaps:["Fuel savings of 2%, 3% or 4.5% are assumptions to confirm in a pilot.","Regions without a published fuel figure use the national $0.482 per mile.","Crash and insurance savings are left out until the customer's own data is in."]
+},
+hospital:{
+  label:"Hospital operations",
+  who:"A five-hospital system with 1,380 staffed beds, weighing capacity and staffing software.",
+  unit:"bed", units:"Beds",
+  lines:[{key:"a",label:"Overtime and contract labor",type:"cash",recovery:0.20,recMin:0.15,recMax:0.30},
+         {key:"b",label:"Bed days freed",type:"staff",recovery:0.0005,toggle:"Count freed bed days as cash (only if the beds are filled again)"}],
+  oneTimePerUnit:300, project:75000, sub:{min:10,max:60,step:1,base:30},
+  sites:[hospSite("Houston",420,3277,0.12),hospSite("Atlanta",300,2370,0.08),hospSite("Phoenix",260,3411,0.11),hospSite("Columbus",220,3681,0.09),hospSite("Nashville",180,3039,0.07)],
+  sources:[["Registered nurse pay in hospitals, $100,220 median, May 2025, BLS",BLSRN],["Hospital expenses per adjusted inpatient day by state, 2024, KFF",KFF]],
+  gaps:["Staffing mix (1.2 RN per bed, a 50% premium) is an assumption. Premium hours by site stand in for the customer's payroll.","Labor savings of 15%, 20% or 30% are assumptions to confirm in a pilot.","Staffing and bed costs only. No clinical claims."]
+},
+dc:{
+  label:"Data center energy",
+  who:"A colocation operator with 72 MW of IT load at five sites, weighing cooling optimization software.",
+  unit:"MW", units:"MW",
+  lines:[{key:"a",label:"Cooling energy",type:"cash",recovery:0.08,recMin:0.05,recMax:0.12},
+         {key:"b",label:"Technician time",type:"staff",recovery:0.25,toggle:"Count freed technician time as cash"}],
+  oneTimePerUnit:3000, project:60000, sub:{min:200,max:1500,step:10,base:600},
+  sites:[dcSite("Ashburn",24,9.86,1.0),dcSite("Dallas",18,6.99,1.1),dcSite("Phoenix",12,7.95,1.15),dcSite("Chicago",10,12.01,0.9),dcSite("Hillsboro",8,8.51,0.85)],
+  sources:[["Industrial electricity price by state, September 2026, EIA",EIA],["Average PUE of 1.54, Uptime Institute 2025 survey (as reported)",UPT],["HVAC technician pay, $29.33 an hour median, May 2025, BLS",BLSHV]],
+  gaps:["Cooling at 70% of overhead and the climate factors are assumptions to check against site meters.","Cooling savings of 5%, 8% or 12% are assumptions to confirm in a pilot.","Technician time is 20 hours per MW a month, an assumption."]
+}};
+var ORDER=["fleet","hospital","dc"];
+var G={attrib:0.7,discount:0.10,months:60,ramp:[0.5,0.85,1],slowRamp:[0.25,0.6,1]};
+
+function $(id){return document.getElementById(id)}
+function money(v){var s=v<0?"-":"",a=Math.abs(v);if(a>=1e6)return s+"$"+(a/1e6).toFixed(a>=1e7?1:2)+"M";if(a>=1e3)return s+"$"+Math.round(a/1e3)+"k";return s+"$"+Math.round(a)}
+function mo(p){return p==null?"Over "+G.months+" mo":p+" mo"}
+function run(C,o){
+  var tu=C.sites.reduce(function(t,s){return t+s.units},0);
+  function ben(s){var b=0;C.lines.forEach(function(l){var r=l.key=="a"?o.rec:l.recovery,real=l.type=="cash"?1:(o.staff?1:0);b+=(s.pools[l.key]||0)*r*G.attrib*real});return b}
+  function fl(b,ot,m){var ramp=o.slow?G.slowRamp:G.ramp,cum=-ot,npv=-ot,pay=null;for(var i=1;i<=G.months;i++){var y=Math.min(Math.ceil(i/12),3)-1,d=(b*ramp[y]/12-m)/Math.pow(1+G.discount,i/12);npv+=d;cum+=d;if(pay==null&&cum>=0)pay=i}return {npv:npv,pay:pay}}
+  var sites=C.sites.map(function(s){var b=ben(s),m=s.units*o.sub,f=fl(b,s.units*C.oneTimePerUnit+C.project*s.units/tu,m);return {s:s,net:b-m*12,npv:f.npv,pay:f.pay}});
+  var B=C.sites.reduce(function(t,s){return t+ben(s)},0),M=tu*o.sub,f=fl(B,tu*C.oneTimePerUnit+C.project,M);
+  return {sites:sites,net:B-M*12,npv:f.npv,pay:f.pay,units:tu};
+}
+function cases(C){var L=C.lines[0],b={rec:L.recovery,sub:C.sub.base,staff:false,slow:false};
+  return [run(C,Object.assign({},b,{rec:L.recMin})),run(C,b),run(C,Object.assign({},b,{rec:L.recMax}))]}
+window.AM_EX=EX;window.AM_RUN=run;
+
+/* industry blocks: base-case payback */
+ORDER.forEach(function(k){var e=document.querySelector('[data-stat="'+k+'"]');if(e)e.textContent=cases(EX[k])[1].pay+" mo"});
+
+var cur="fleet";
+function show(k){
+  cur=k;var C=EX[k],L=C.lines[0];
+  document.querySelectorAll("[data-ex]").forEach(function(b){b.setAttribute("aria-selected",b.getAttribute("data-ex")==k?"true":"false")});
+  $("ex-title").textContent=C.label;
+  $("ex-who").textContent=C.who;
+  var cs=cases(C),nm=["Conservative","Base","Upside"];
+  $("ex-cases").innerHTML=cs.map(function(r,i){return '<div class="case'+(i==1?' base':'')+'"><span>'+nm[i]+'</span><b>'+money(r.npv)+'</b><em>five-year NPV · payback '+mo(r.pay)+'</em></div>'}).join("");
+  $("ex-gain-l").textContent=L.label+" saved";
+  var rec=$("t-rec"),sub=$("t-sub");rec.min=L.recMin;rec.max=L.recMax;rec.step=0.0025;rec.value=L.recovery;
+  sub.min=C.sub.min;sub.max=C.sub.max;sub.step=C.sub.step;sub.value=C.sub.base;
+  $("ex-price-l").textContent="Price per "+C.unit+" a month";
+  var tl=C.lines.filter(function(l){return l.toggle})[0];
+  $("t-staff-row").hidden=!tl;$("t-staff").checked=false;if(tl)$("t-staff-l").textContent=tl.toggle;
+  $("t-slow").checked=false;
+  $("ex-src").innerHTML=C.sources.map(function(s){return '<li><a href="'+s[1]+'" rel="noopener" target="_blank">'+s[0]+'</a></li>'}).join("");
+  $("ex-gaps").innerHTML=C.gaps.map(function(g){return "<li>"+g+"</li>"}).join("");
+  draw();
+}
+function draw(){
+  var C=EX[cur],o={rec:+$("t-rec").value,sub:+$("t-sub").value,staff:$("t-staff").checked,slow:$("t-slow").checked};
+  $("t-rec-v").textContent=(o.rec*100).toFixed(o.rec*1000%10?2:1).replace(/\.?0+$/,"")+"%";
+  $("t-sub-v").textContent="$"+o.sub.toLocaleString("en-US");
+  var R=run(C,o);
+  $("k-npv").textContent=money(R.npv);$("k-pay").textContent=mo(R.pay);$("k-net").textContent=money(R.net);
+  var ord=R.sites.slice().sort(function(a,b){return (a.pay==null?999:a.pay)-(b.pay==null?999:b.pay)||b.npv-a.npv});
+  var mx=Math.max.apply(null,R.sites.map(function(x){return Math.abs(x.net)}))||1;
+  $("t-rows").innerHTML=ord.map(function(x,i){var w=Math.max(3,Math.abs(x.net)/mx*100);return '<div class="row"><span class="o">'+(i+1)+'</span><span class="nm">'+x.s.name+' <small>'+x.s.units+' '+C.units.toLowerCase()+' · '+x.s.note+'</small></span><span class="hb"><i class="bar'+(x.net<0?' neg':'')+'" style="width:'+w.toFixed(0)+'%"></i></span><span class="r">'+money(x.net)+'</span><span class="r">'+mo(x.pay)+'</span></div>'}).join("");
+}
+document.querySelectorAll("[data-ex]").forEach(function(b){b.addEventListener("click",function(){location.hash="#/"+b.getAttribute("data-ex")})});
+var t=$("tool");["input","change"].forEach(function(ev){t.addEventListener(ev,draw)});
+
+/* routing: #/fleet, #/hospital, #/dc open an example; anything else is the home page */
+var home=$("home"),exv=$("exview");
+function route(){
+  var h=location.hash||"",m=h.match(/^#\/(fleet|hospital|dc)$/);
+  if(m){home.hidden=true;exv.hidden=false;show(m[1]);window.scrollTo(0,0);return}
+  home.hidden=false;exv.hidden=true;
+  var el=h.length>1&&h.charAt(1)!="/"?document.getElementById(h.slice(1)):null;
+  if(el&&el.scrollIntoView)el.scrollIntoView();else if(!el)window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+show("fleet");route();
+})();
+</script>
 </body></html>
