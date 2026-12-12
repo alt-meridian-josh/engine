@@ -353,15 +353,15 @@ details h5{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--fa
                 <div class="trk"><i style="width:40%"></i></div>
                 <div class="sl"><span>Price per truck a month</span><b>$25</b></div>
                 <div class="trk"><i style="width:30%"></i></div>
-                <div class="kv"><span>Five-year NPV</span><b>$640k</b></div>
-                <div class="kv"><span>Payback</span><b>16 mo</b></div>
+                <div class="kv"><span>Five-year NPV</span><b>$485k</b></div>
+                <div class="kv"><span>Payback</span><b>26 mo</b></div>
               </div>
               <div>
-                <div class="kv"><span>1 · Phoenix</span><b>15 mo</b></div>
-                <div class="kv"><span>2 · Reno</span><b>15 mo</b></div>
-                <div class="kv"><span>3 · Dallas</span><b>17 mo</b></div>
-                <div class="kv"><span>4 · Columbus</span><b>17 mo</b></div>
-                <div class="kv"><span>5 · Atlanta</span><b>18 mo</b></div>
+                <div class="kv"><span>1 · Phoenix</span><b>24 mo</b></div>
+                <div class="kv"><span>2 · Reno</span><b>24 mo</b></div>
+                <div class="kv"><span>3 · Dallas</span><b>27 mo</b></div>
+                <div class="kv"><span>4 · Columbus</span><b>27 mo</b></div>
+                <div class="kv"><span>5 · Atlanta</span><b>29 mo</b></div>
               </div>
             </div>
           </div>
@@ -623,10 +623,12 @@ var G={attrib:0.7,discount:0.10,months:60,ramp:[0.5,0.85,1],slowRamp:[0.25,0.6,1
 function $(id){return document.getElementById(id)}
 function money(v){var s=v<0?"-":"",a=Math.abs(v);if(a>=1e6)return s+"$"+(a/1e6).toFixed(a>=1e7?1:2)+"M";if(a>=1e3)return s+"$"+Math.round(a/1e3)+"k";return s+"$"+Math.round(a)}
 function mo(p){return p==null?"Over "+G.months+" mo":p+" mo"}
+/* straight-line monthly ramp: from the prior year's level (0 at month 0) to each year's level at months 12, 24, 36, then holds */
+function rampAt(r,i){if(i>=36)return r[2];var y=Math.floor((i-1)/12),p=y?r[y-1]:0;return p+(r[y]-p)*(i-12*y)/12}
 function run(C,o){
   var tu=C.sites.reduce(function(t,s){return t+s.units},0);
   function ben(s){var b=0;C.lines.forEach(function(l){var r=l.key=="a"?o.rec:l.recovery,real=l.type=="cash"?1:(o.staff?1:0);b+=(s.pools[l.key]||0)*r*G.attrib*real});return b}
-  function fl(b,ot,m){var ramp=o.slow?G.slowRamp:G.ramp,cum=-ot,npv=-ot,pay=null;for(var i=1;i<=G.months;i++){var y=Math.min(Math.ceil(i/12),3)-1,d=(b*ramp[y]/12-m)/Math.pow(1+G.discount,i/12);npv+=d;cum+=d;if(pay==null&&cum>=0)pay=i}return {npv:npv,pay:pay}}
+  function fl(b,ot,m){var ramp=o.slow?G.slowRamp:G.ramp,cum=-ot,npv=-ot,pay=null;for(var i=1;i<=G.months;i++){var d=(b*rampAt(ramp,i)/12-m)/Math.pow(1+G.discount,i/12);npv+=d;cum+=d;if(pay==null&&cum>=0)pay=i}return {npv:npv,pay:pay}}
   var sites=C.sites.map(function(s){var b=ben(s),m=s.units*o.sub,f=fl(b,s.units*C.oneTimePerUnit+C.project*s.units/tu,m);return {s:s,net:b-m*12,npv:f.npv,pay:f.pay}});
   var B=C.sites.reduce(function(t,s){return t+ben(s)},0),M=tu*o.sub,f=fl(B,tu*C.oneTimePerUnit+C.project,M);
   return {sites:sites,net:B-M*12,npv:f.npv,pay:f.pay,units:tu};

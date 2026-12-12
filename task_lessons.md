@@ -302,3 +302,11 @@
 - Rule added: Site background is #ffffff. When the owner compares preview and live, check the background first.
 - Apply next time by: Keeping --bg at #ffffff and checking the live page against the preview after each publish.
 - Applies to: alt-meridian
+
+## 2026-12-12 — Site samples moved to the playbook's monthly ramp
+- What worked: Checked the engine against the playbook's worked fleet case (NPV $484,535, payback month 26) before publishing; it matched to the dollar.
+- What failed: The engine applied each year's ramp level from that year's first month, which overstated early value (fleet payback 16 vs 26).
+- Root cause of failure: The ramp was coded as a year step, not the house straight-line monthly ramp (PLAYBOOK C4).
+- Rule added: The engine uses rampAt(): straight line from the prior year's level to each year's level at months 12, 24 and 36. Hardcoded sample figures on the home page must be recomputed from the engine after any math change.
+- Apply next time by: Running the playbook's AM-EX-01 check (NPV $484,535, m26) after any change to run().
+- Applies to: alt-meridian
