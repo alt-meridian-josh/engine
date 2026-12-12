@@ -294,3 +294,11 @@
 - Rule added: When a page needs data the session cannot reach, ship a clearly labeled sample layout only on the owner's word, keep the generator in the project files, and label it in three places (map, fine print, assumptions list).
 - Apply next time by: Testing data hosts at the start of the task, before building.
 - Applies to: alt-meridian
+
+## 2026-12-12 — Background color: match what the owner sees in the preview
+- What worked: Diffing the preview against the live file showed the code was identical, so the difference came from the preview viewer.
+- What failed: The preview showed the page on white, while the live site used an off-white (#f7f7f5), and the owner preferred the white.
+- Root cause of failure: The preview viewer and the live site render the page background differently.
+- Rule added: Site background is #ffffff. When the owner compares preview and live, check the background first.
+- Apply next time by: Keeping --bg at #ffffff and checking the live page against the preview after each publish.
+- Applies to: alt-meridian
