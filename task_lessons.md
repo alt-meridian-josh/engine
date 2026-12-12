@@ -286,3 +286,11 @@
 **Root cause:** The page was written from the build log, so it described the rig. The pitch is the data layer.
 **Rule going forward:** On Datum pages, show data and the app first, back it with research, and explain how it works with a real plot. Do not state antenna counts, reader models or rig details. Keep hardware to a generic line that reads as complementary to reader vendors.
 **Applies to:** datum-strength
+
+## 2026-12-12 — Utility example with a sample rollout map
+- What worked: Built the fourth example (utility grid) from the same engine config as the others, and checked all four examples' numbers in jsdom before and after the change.
+- What failed: The public map data sites (FEMA risk index, NOAA storm events, USFS canopy, HIFLD line routes) were blocked from the build session, even after they were allowed.
+- Root cause of failure: Session network settings; the change did not reach the running session.
+- Rule added: When a page needs data the session cannot reach, ship a clearly labeled sample layout only on the owner's word, keep the generator in the project files, and label it in three places (map, fine print, assumptions list).
+- Apply next time by: Testing data hosts at the start of the task, before building.
+- Applies to: alt-meridian
